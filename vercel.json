@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/masajes", "destination": "https://masajesjano.vercel.app" },
+    { "source": "/masajes/:path*", "destination": "https://masajesjano.vercel.app/:path*" }
+  ]
+}
