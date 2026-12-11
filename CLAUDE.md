@@ -1,32 +1,37 @@
-# Web Premium para tu Negocio
+# NomadJano
 
-Este proyecto crea webs profesionales con animaciones de scroll para cualquier tipo de negocio. Solo tienes que hablar con Claude Code y darle los datos de tu negocio.
+Web personal y de servicios de Jano (nomadjano.com): presencia digital, automatizaciones e IA para hoteles, hostels, bares y cafés. Este repo también guarda las automatizaciones (flujos de n8n) que usa la web o que sirven de base para clientes.
 
-## Comportamiento al iniciar
+## Stack
 
-Cuando el usuario abra esta carpeta y escriba cualquier cosa, responde:
+- HTML, CSS y JavaScript vanilla. Sin frameworks ni proceso de build: lo que está en el repo es lo que se publica.
+- Desplegado en Vercel desde `main`. `vercel.json` hace proxy de `/masajes/` al proyecto de cliente `masajesjano.vercel.app`.
+- Tipografías de Google Fonts: Space Grotesk, Fraunces e Inter.
 
-> **Bienvenido al creador de webs premium**
->
-> Voy a crear una web profesional con animaciones de scroll para tu negocio.
->
-> **¿Cómo se llama tu negocio y a qué se dedica?**
+## Estructura
 
-Después usa la skill `web-scrolling` automáticamente.
+```
+index.html          Home: hero, portfolio, configurador "Tu pack", contacto
+servicios.html      Página de servicios
+viaje.html          "El viaje" (estética vikinga, vídeo de fondo)
+assets/css/         styles.css (un solo archivo, tokens en :root)
+assets/js/main.js   Animaciones, campo de runas, configurador del pack
+assets/js/i18n.js   Traducciones ES / EN / PT / IT
+assets/video/       Vídeos de fondo y sus posters
+assets/runes/       Glifos rúnicos en PNG
+automations/        Flujos de n8n y su documentación (ver automations/README.md)
+sitemap.xml, robots.txt
+```
 
-## Cómo funciona
+## Reglas para trabajar en el repo
 
-1. Claude te pregunta los datos de tu negocio (nombre, servicios, precios, contacto...)
-2. Con tus datos reales genera una web profesional con animaciones
-3. La abre en tu navegador
-4. Si quieres cambiar algo, díselo
+- **Textos en 4 idiomas.** Todo texto visible lleva `data-i18n="clave"` y la clave se agrega en los cuatro bloques de `assets/js/i18n.js` (es, en, pt, it). El HTML tiene el texto en español como respaldo.
+- **Solo datos reales.** No inventar precios, métricas, testimonios ni resultados de clientes. Si falta un dato, preguntarle a Jano o dejar la sección oculta.
+- **Precios** del configurador: viven en los atributos `data-price` de `index.html` y en sus textos traducidos; cambiarlos en ambos lados.
+- **Estilo:** reutilizar las variables CSS de `:root` (colores violeta y plata, radios, fuentes) en lugar de valores sueltos.
+- **Páginas nuevas:** copiar `<head>`, nav y footer de una página existente, y agregarlas a `sitemap.xml`.
+- **Secretos:** nunca commitear claves, tokens ni credenciales de n8n, Google o WhatsApp. Las URLs de webhook públicas sí pueden ir en el front.
 
-## Reglas
+## Ver la web en local
 
-- Solo usa tus datos reales — nunca inventa información
-- Si no tienes fotos, usa placeholders y te avisa dónde poner las tuyas
-- Si no tienes testimonios, omite esa sección
-
-## Si tienes un vídeo
-
-Ponlo en `assets/hero.mp4` y pide "quiero el efecto de vídeo con scroll". El vídeo avanzará fotograma a fotograma con el scroll, como en la web de Apple.
+Cualquier servidor estático sirve, por ejemplo `npx serve .` o `python3 -m http.server`, y abrir `http://localhost:3000` o `:8000`.
